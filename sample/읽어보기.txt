@@ -1,0 +1,32 @@
+빅데이터분석기사 필기·실기 통합교재 | 표지 그래프 직접 재현하기
+오명섭 지음 · 한국사이버리터러시연구원(KCLI) · 2027년 시험 대비
+
+ZIP 압축을 모두 푼 뒤 cover_figures.py가 있는 폴더에서 터미널을 엽니다.
+Python 3.12 환경에서 아래 두 명령을 차례로 실행합니다.
+
+python -m pip install -r requirements.txt
+python cover_figures.py
+
+원고 재현 환경은 Python 3.12.14입니다. Windows에서 python 명령을 찾지 못하면
+같은 명령의 python을 py -3.12로 바꾸세요. macOS 또는 Linux에서는 Python 3.12
+가상환경을 활성화하거나 python3.12를 사용하세요.
+
+class_area.png     학습 표본의 결함 유형별 건수, 면적 중앙값 및 사분위 범위
+confusion.png      시험 표본의 혼동행렬. 행은 실제 유형, 열은 예측 유형
+cover_figures.svg  면적 분포와 혼동행렬을 함께 표시한 벡터 그림
+expected-results.txt  교재와 대조할 콘솔 실행기록
+
+난수 시드는 42입니다. 1,941건 중 1,552건으로 학습하고 389건으로 평가합니다.
+랜덤 포레스트가 307건을 맞히면 정확도 78.92%, macro-F1 0.8079입니다.
+원자료에 표기된 K_Scatch 철자를 유지합니다. 재실행하면 그림 파일을 갱신합니다.
+
+원자료 및 이용조건
+Buscema, M., Terzi, S., & Tastle, W. (2010). Steel Plates Faults [Dataset].
+UCI Machine Learning Repository. https://doi.org/10.24432/C5J88N
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+CSV 배포본 https://github.com/iamMPAI/Steel-plates-faults/blob/main/stell-faults.csv
+파일명을 steel_faults.csv로 변경했습니다. 수치와 행 순서는 그대로입니다.
+SHA-256 315b45ecd2b7ab441335dc83efa0daed49eb97e6eee59f9612b4b7a1048aeb03
+
+저자와 출판사가 제공하는 파이썬 코드는 내려받아 개인 학습에 실행할 수 있습니다.
+표지·교재 설명·코드의 저작권은 각 권리자에게 있습니다. 위 원자료에는 CC BY 4.0이 적용됩니다.

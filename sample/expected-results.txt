@@ -1,0 +1,53 @@
+Python 3.12.14 | pandas 2.2.3 | numpy 2.3.5 | scikit-learn 1.8.0 | matplotlib 3.10.8
+X (1941, 27) | labels (1941, 7) | missing 0 | duplicate rows 0
+                n
+Other_Faults  673
+Bumps         402
+K_Scatch      391
+Z_Scratch     190
+Pastry        158
+Stains         72
+Dirtiness      55
+train 1552 test 389 features 25
+              train  test
+Pastry          126    32
+Z_Scratch       152    38
+K_Scatch        313    78
+Stains           58    14
+Dirtiness        44    11
+Bumps           321    81
+Other_Faults    538   135
+                 0.25    0.50      0.75
+Pastry         119.25   210.5    385.00
+Z_Scratch       76.50   152.0    444.25
+K_Scatch      4048.00  6298.0  11089.00
+Stains          12.50    16.0     18.00
+Dirtiness       80.50   130.5    515.25
+Bumps           80.00   121.0    196.00
+Other_Faults    82.00   146.0    304.00
+CV macro-F1 folds [0.797 0.809 0.773 0.701 0.802] mean 0.776 sample SD 0.044
+               accuracy  macro_F1
+model                            
+Most frequent    0.3470    0.0736
+Random forest    0.7892    0.8079
+              precision  recall  f1-score  support
+Pastry            0.543   0.594     0.567     32.0
+Z_Scratch         0.971   0.868     0.917     38.0
+K_Scatch          0.973   0.936     0.954     78.0
+Stains            0.923   0.857     0.889     14.0
+Dirtiness         0.833   0.909     0.870     11.0
+Bumps             0.737   0.691     0.713     81.0
+Other_Faults      0.722   0.770     0.746    135.0
+        size  sum      mean  errors
+group                              
+Retain   213  195  0.915493      18
+Review   176  112  0.636364      64
+Confusion matrix (rows = observed, columns = predicted)
+              Pastry  Z_Scratch  K_Scatch  Stains  Dirtiness  Bumps  Other_Faults
+Pastry            19          0         0       0          1      1            11
+Z_Scratch          0         33         1       0          0      2             2
+K_Scatch           0          0        73       0          0      1             4
+Stains             0          0         0      12          0      1             1
+Dirtiness          0          0         0       0         10      0             1
+Bumps              4          0         0       0          0     56            21
+Other_Faults      12          1         1       1          1     15           104

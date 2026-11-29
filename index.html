@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>표지 그래프 직접 재현하기 | KCLI 빅데이터분석기사 필기·실기 통합교재</title>
+<meta name="description" content="오명섭의 2027년 대비 빅데이터분석기사 필기·실기 통합교재 공개 실습. 강판 결함 데이터로 책 표지의 면적 분포와 혼동행렬을 파이썬에서 직접 재현하세요.">
+<meta property="og:title" content="표지 그래프 직접 재현하기 · 빅데이터분석기사 필기·실기 통합교재">
+<meta property="og:description" content="교재 표지에 실린 두 그래프를 직접 만들어 보세요. 코드, 강판 데이터, 실행 방법을 제공합니다.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://roknnaoms-hub.github.io/bigdata-cover-lab/assets/book-cover.webp">
+<meta property="og:url" content="https://roknnaoms-hub.github.io/bigdata-cover-lab/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header><nav class="wrap"><a class="brand" href="#main" aria-label="KCLI 공개 실습 첫 화면"><b>KCLI</b><span>한국사이버리터러시연구원</span></a><div><a href="#figures">그래프</a><a href="#run">실행 방법</a><a class="git" href="https://github.com/roknnaoms-hub/bigdata-cover-lab">GitHub</a></div></nav></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
+<p class="series">2027년 대비 <span>·</span> 빅데이터분석기사 필기·실기 통합교재</p>
+<h1>표지 그래프<br><em>직접 재현하기</em></h1>
+<p class="intro">강판 결함 1,941건을 파이썬으로 분석하고,<br class="wide"> 책 표지에 실린 면적 분포와 혼동행렬을 만들어 보세요.</p>
+<p class="author">오명섭 지음 <span>·</span> 제조공정 사례 실습 316–325쪽</p>
+<div class="actions"><a class="btn primary" href="cover-lab.zip" download>실습 ZIP 다운로드</a><a class="btn outline" href="#run">실행 방법 보기</a></div>
+</div><figure class="cover"><a href="assets/book-cover.webp" aria-label="도서 앞표지 원본 이미지 확대"><img src="assets/book-cover.webp" width="950" height="1299" alt="2027 빅데이터분석기사 필기·실기 통합교재 앞표지. 결함 유형별 분포와 혼동행렬이 실려 있습니다."></a></figure></div></section>
+<section id="figures" class="wrap section"><div class="section-head"><h2>표지 그래프 읽기</h2><p>같은 데이터에서 학습 표본은 결함의 분포를,<br class="wide"> 시험 표본은 분류기의 성능을 보여 줍니다.</p></div>
+<div class="charts">
+<figure class="chart"><div class="charttitle"><span>학습 표본 1,552건</span><h3>결함 유형별 면적 분포</h3></div><a class="plot" href="sample/class_area.png" aria-label="결함 유형별 면적 분포 그래프 확대"><img src="sample/class_area.png" alt="학습 표본의 유형별 건수와 면적 분포. K_Scatch의 면적 중앙값이 다른 유형보다 큽니다."></a><figcaption>왼쪽 막대는 결함 건수입니다. 오른쪽 점은 면적의 중앙값, 가로선은 가운데 50%가 차지하는 범위입니다. 면적 축은 로그 눈금입니다.</figcaption><a class="textlink" href="sample/class_area.png">그래프 확대 보기</a></figure>
+<figure class="chart"><div class="charttitle"><span>시험 표본 389건</span><h3>실제 유형과 예측 유형</h3></div><a class="plot" href="sample/confusion.png" aria-label="실제 유형과 예측 유형 혼동행렬 확대"><img src="sample/confusion.png" alt="7개 유형의 혼동행렬. 랜덤 포레스트는 389건 중 307건을 맞혔습니다."></a><figcaption>행은 실제 유형, 열은 예측 유형입니다. 실제 Bumps 81건 중 56건은 맞혔고, 21건은 Other_Faults로 분류했습니다.</figcaption><a class="textlink" href="sample/confusion.png">그래프 확대 보기</a></figure>
+</div></section>
+<section id="run" class="run"><div class="wrap run-grid"><div><h2>내 PC에서 실행하기</h2><p>실습 ZIP을 풀고 <code>cover_figures.py</code>가 있는 폴더에서 터미널을 여세요. Python 3.12 환경에서 두 명령을 순서대로 실행합니다.</p><a class="textlink" href="cover-lab.zip" download>코드와 입력 데이터 다운로드</a></div>
+<div><div class="terminal"><div class="termtop"><span>터미널</span><button id="copy" hidden>명령 복사</button></div><pre><code id="commands">python -m pip install -r requirements.txt
+python cover_figures.py</code></pre><span id="status" class="sr" aria-live="polite"></span></div><p class="note">Windows에서 <code>python</code> 명령을 찾지 못하면 <code>py -3.12</code>를 사용하세요. macOS·Linux에서는 <code>python3.12</code>를 사용할 수 있습니다.</p>
+<details><summary>실행 결과 대조하기</summary><p>같은 폴더에 <code>class_area.png</code>, <code>confusion.png</code>, <code>cover_figures.svg</code>가 생성됩니다. 표지와 같은 조건에서 정확도는 <strong>78.92%</strong>(307/389), macro-F1은 <strong>0.8079</strong>입니다.</p><a class="textlink" href="sample/expected-results.txt">기준 실행기록 보기</a></details></div></div></section>
+</main><footer class="wrap"><div><b>한국사이버리터러시연구원</b><p>빅데이터분석기사 필기·실기 통합교재 · 오명섭 지음</p><a class="textlink" href="https://roknnaoms-hub.github.io/kcli-homepage/">KCLI 홈페이지</a></div><div><b>실습 데이터</b><p>Buscema, Terzi &amp; Tastle (2010), <a href="https://doi.org/10.24432/C5J88N">Steel Plates Faults</a>.<br>UCI Machine Learning Repository · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><a class="textlink" href="sample/읽어보기.txt">자료 출처 및 이용 안내</a></div></footer>
+<script src="site.js"></script>
+</body></html>
